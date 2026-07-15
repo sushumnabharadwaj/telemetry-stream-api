@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  telemetry-api:
+    container_name: telemetry-stream-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - API_KEY=secure-telemetry-api-key-from-compose
+      - DATABASE_URL=sqlite+aiosqlite:///./telemetry.db
+      - JWT_SECRET=super-secret-jwt-key-from-compose
+      - ENVIRONMENT=production
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
